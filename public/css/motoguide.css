@@ -1,0 +1,56 @@
+:root {
+    --mg-dark: #1b4332;
+    --mg-primary: #2d6a4f;
+    --mg-accent: #95d5b2;
+    --mg-cream: #f8f4e9;
+}
+
+body {
+    background-color: var(--mg-cream);
+    color: #212529;
+}
+
+/* Sidebar */
+.mg-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background-color: var(--mg-dark);
+    color: #fff;
+    flex-shrink: 0;
+}
+.mg-brand {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+}
+.mg-brand i { color: var(--mg-accent); }
+
+.mg-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.25rem;
+}
+.mg-nav .nav-link i { margin-right: 0.6rem; }
+.mg-nav .nav-link:hover { background-color: rgba(255, 255, 255, 0.1); color: #fff; }
+.mg-nav .nav-link.active { background-color: var(--mg-primary); color: #fff; }
+
+/* Top bar untuk HP */
+.mg-topbar { background-color: var(--mg-dark); color: #fff; }
+
+/* Tombol dan komponen */
+.btn-mg {
+    background-color: var(--mg-primary);
+    border-color: var(--mg-primary);
+    color: #fff;
+}
+.btn-mg:hover { background-color: var(--mg-dark); border-color: var(--mg-dark); color: #fff; }
+.text-mg { color: var(--mg-primary); }
+a { color: var(--mg-primary); }
+
+.card { border: none; border-radius: 0.9rem; box-shadow: 0 2px 8px rgba(27, 67, 50, 0.08); }
+.form-control:focus {
+    border-color: var(--mg-primary);
+    box-shadow: 0 0 0 0.2rem rgba(45, 106, 79, 0.2);
+}
