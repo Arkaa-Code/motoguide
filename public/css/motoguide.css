@@ -54,3 +54,17 @@ a { color: var(--mg-primary); }
     border-color: var(--mg-primary);
     box-shadow: 0 0 0 0.2rem rgba(45, 106, 79, 0.2);
 }
+
+.guide-card { transition: transform 160ms ease, box-shadow 160ms ease; }
+.guide-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(27, 67, 50, 0.12);
+}
+.guide-content { font-size: 1.05rem; line-height: 1.85; white-space: normal; }
+.guide-content br + br { display: block; content: ""; margin-top: 0.9rem; }
+.admin-nav .nav-link { color: var(--mg-primary); }
+.admin-nav .nav-link.active { background-color: var(--mg-primary); color: #fff; }
+@media (max-width: 575.98px) {
+    .guide-article .card-body { padding: 1.25rem !important; }
+    .admin-nav { flex-wrap: nowrap; overflow-x: auto; }
+}

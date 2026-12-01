@@ -2,6 +2,10 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GuideController;
+use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -21,14 +25,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // ===== MOTOR & RIWAYAT SERVIS (B) =====
+    Route::get('/panduan', [GuideController::class, 'index'])->name('guides.index');
+    Route::get('/panduan/{article:slug}', [GuideController::class, 'show'])->name('guides.show');
 
-
-    // ===== PANDUAN (C) =====
-
-
-    // ===== ADMIN (C) - pakai middleware 'admin' =====
-    Route::middleware('admin')->prefix('admin')->group(function () {
-
+    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::redirect('/', '/admin/articles')->name('index');
+        Route::resource('articles', AdminArticleController::class)->except('show');
+        Route::resource('categories', AdminCategoryController::class)->except('show');
+        Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     });
 });

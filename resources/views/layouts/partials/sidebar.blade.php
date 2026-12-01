@@ -19,15 +19,31 @@
             <a class="nav-link" href="#"><i class="bi bi-journal-text"></i> Riwayat Servis</a>
         </li>
         <li>
-            {{-- TODO (C): ganti # dengan route daftar panduan --}}
-            <a class="nav-link" href="#"><i class="bi bi-book"></i> Panduan Perawatan</a>
+            <a class="nav-link {{ request()->routeIs('guides.*') ? 'active' : '' }}"
+               href="{{ route('guides.index') }}">
+                <i class="bi bi-book"></i> Panduan Perawatan
+            </a>
         </li>
 
         @if (auth()->user()->isAdmin())
             <li class="mt-3 small text-uppercase text-white-50 px-2">Admin</li>
             <li>
-                {{-- TODO (C): ganti # dengan route admin --}}
-                <a class="nav-link" href="#"><i class="bi bi-gear"></i> Kelola Panduan</a>
+                <a class="nav-link {{ request()->routeIs('admin.articles.*') ? 'active' : '' }}"
+                   href="{{ route('admin.articles.index') }}">
+                    <i class="bi bi-gear"></i> Kelola Artikel
+                </a>
+            </li>
+            <li>
+                <a class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}"
+                   href="{{ route('admin.categories.index') }}">
+                    <i class="bi bi-tags"></i> Kelola Kategori
+                </a>
+            </li>
+            <li>
+                <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
+                   href="{{ route('admin.users.index') }}">
+                    <i class="bi bi-people"></i> Data Pengguna
+                </a>
             </li>
         @endif
     </ul>
