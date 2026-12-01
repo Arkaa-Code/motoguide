@@ -11,12 +11,16 @@
             </a>
         </li>
         <li>
-            {{-- TODO (B): ganti # dengan route('motorcycles.index') --}}
-            <a class="nav-link" href="#"><i class="bi bi-bicycle"></i> Motor Saya</a>
+            <a class="nav-link {{ request()->routeIs('motorcycles.index', 'motorcycles.create', 'motorcycles.edit') ? 'active' : '' }}"
+               href="{{ route('motorcycles.index') }}">
+                <i class="bi bi-bicycle"></i> Motor Saya
+            </a>
         </li>
         <li>
-            {{-- TODO (B): ganti # dengan route riwayat servis --}}
-            <a class="nav-link" href="#"><i class="bi bi-journal-text"></i> Riwayat Servis</a>
+            <a class="nav-link {{ request()->routeIs('service-histories.*', 'motorcycles.service-histories.*') ? 'active' : '' }}"
+               href="{{ route('service-histories.index') }}">
+                <i class="bi bi-journal-text"></i> Riwayat Servis
+            </a>
         </li>
         <li>
             <a class="nav-link {{ request()->routeIs('guides.*') ? 'active' : '' }}"

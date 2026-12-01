@@ -6,6 +6,8 @@ use App\Http\Controllers\GuideController;
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\MotorcycleController;
+use App\Http\Controllers\ServiceHistoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -25,8 +27,22 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+<<<<<<< HEAD
     Route::get('/panduan', [GuideController::class, 'index'])->name('guides.index');
     Route::get('/panduan/{article:slug}', [GuideController::class, 'show'])->name('guides.show');
+=======
+    Route::resource('motorcycles', MotorcycleController::class)->except('show');
+    Route::get('/service-histories', [ServiceHistoryController::class, 'index'])
+        ->name('service-histories.index');
+    Route::resource('motorcycles.service-histories', ServiceHistoryController::class)
+        ->except(['index', 'show']);
+
+    // ===== PANDUAN (C) =====
+
+
+    // ===== ADMIN (C) - pakai middleware 'admin' =====
+    Route::middleware('admin')->prefix('admin')->group(function () {
+>>>>>>> f053cd6 (Menambahkan fitur motor dan service history)
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::redirect('/', '/admin/articles')->name('index');
