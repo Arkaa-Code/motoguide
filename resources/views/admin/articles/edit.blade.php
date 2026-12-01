@@ -3,11 +3,24 @@
 @section('title', 'Edit Artikel')
 
 @section('content')
-    <h1 class="h2 fw-bold mb-1">Edit Artikel</h1>
-    <p class="text-muted mb-3">Perbarui isi panduan perawatan.</p>
+    <div class="admin-page-header">
+        <div>
+            <span class="section-eyebrow">PUSAT KONTEN / ARTIKEL</span>
+            <h1 class="admin-page-title">Perbarui panduan</h1>
+            <p class="text-muted mb-0">Sunting artikel agar informasinya selalu relevan.</p>
+        </div>
+        <span class="admin-header-icon"><i class="bi bi-journal-richtext"></i></span>
+    </div>
     @include('admin.partials.nav')
 
-    <div class="card p-4">
+    <div class="card admin-form-card">
+        <div class="admin-form-intro">
+            <span class="admin-form-intro-icon"><i class="bi bi-pencil-square"></i></span>
+            <div>
+                <h2 class="h5 fw-bold mb-1">Edit konten</h2>
+                <p class="text-muted small mb-0">{{ $article->title }}</p>
+            </div>
+        </div>
         <form method="POST" action="{{ route('admin.articles.update', $article) }}">
             @csrf
             @method('PUT')
