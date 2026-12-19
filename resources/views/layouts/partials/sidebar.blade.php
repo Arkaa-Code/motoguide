@@ -22,6 +22,12 @@
                 <i class="bi bi-journal-text"></i> Riwayat Servis
             </a>
         </li>
+                <li>
+            <a class="nav-link {{ request()->routeIs('schedules.*') ? 'active' : '' }}"
+               href="{{ route('schedules.index') }}">
+                <i class="bi bi-bell"></i> Jadwal Perawatan
+            </a>
+        </li>
         <li>
             <a class="nav-link {{ request()->routeIs('guides.*') ? 'active' : '' }}"
                href="{{ route('guides.index') }}">
