@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\MotorcycleController;
 use App\Http\Controllers\ServiceHistoryController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MaintenanceScheduleController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -42,4 +43,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('categories', AdminCategoryController::class)->except('show');
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     });
+    Route::resource('schedules', MaintenanceScheduleController::class)->except('show');
+    Route::patch('/schedules/{schedule}/serviced', [MaintenanceScheduleController::class, 'markServiced'])
+        ->name('schedules.serviced');
+
 });
