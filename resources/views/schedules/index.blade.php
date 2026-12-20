@@ -34,7 +34,12 @@
                     <tbody>
                         @foreach ($schedules as $schedule)
                             <tr>
-                                <td>{{ $schedule->motorcycle->brand }} {{ $schedule->motorcycle->model }}</td>
+                                <td>
+                                    {{ $schedule->motorcycle->brand }} {{ $schedule->motorcycle->model }}
+                                    @if (auth()->user()->isAdmin())
+                                        <div class="small text-muted">{{ $schedule->motorcycle->user->name ?? '-' }}</div>
+                                    @endif
+                                </td>
                                 <td>
                                     {{ $schedule->item_name }}
                                     <div class="small text-muted">{{ $schedule->recommendation() }}</div>
@@ -52,6 +57,11 @@
                                           onsubmit="return confirm('Tandai sudah diservis? Hitungan dimulai dari kilometer dan tanggal hari ini.')">
                                         @csrf
                                         @method('PATCH')
+                                        <input type="number" name="km" min="0" max="4294967295"
+                                               value="{{ $schedule->motorcycle->current_km }}"
+                                               class="form-control form-control-sm d-inline-block me-1"
+                                               style="width: 95px"
+                                               title="Kilometer saat servis" aria-label="Kilometer saat servis" required>
                                         <button class="btn btn-sm btn-outline-success" title="Sudah diservis">
                                             <i class="bi bi-check2-circle"></i>
                                         </button>

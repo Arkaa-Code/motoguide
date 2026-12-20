@@ -1,4 +1,20 @@
 <div class="row g-3">
+    @if (auth()->user()->isAdmin())
+        <div class="col-12">
+            <label for="user_id" class="form-label">Pemilik motor</label>
+            <select id="user_id" name="user_id"
+                    class="form-select @error('user_id') is-invalid @enderror" required>
+                <option value="">-- Pilih pengguna --</option>
+                @foreach ($users as $user)
+                    <option value="{{ $user->id }}"
+                            @selected(old('user_id', $motorcycle->user_id ?? '') == $user->id)>
+                        {{ $user->name }} ({{ $user->email }})
+                    </option>
+                @endforeach
+            </select>
+            @error('user_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+    @endif
     <div class="col-12 col-md-6">
         <label for="brand" class="form-label">Merek</label>
         <input id="brand" name="brand" value="{{ old('brand', $motorcycle->brand ?? '') }}"

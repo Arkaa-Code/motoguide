@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\MaintenanceSchedule;
+use App\Models\Motorcycle;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -10,10 +11,13 @@ class MaintenanceScheduleController extends Controller
 {
     public function index()
     {
-        // Hanya jadwal milik motor user yang login
-        $schedules = MaintenanceSchedule::with('motorcycle')
-            ->whereHas('motorcycle', fn ($q) => $q->where('user_id', auth()->id()))
-            ->get();
+        $query = MaintenanceSchedule::with('motorcycle.user');
+
+        if (! auth()->user()->isAdmin()) {
+            $query->whereHas('motorcycle', fn ($q) => $q->where('user_id', auth()->id()));
+        }
+
+        $schedules = $query->get();
 
         $schedules = MaintenanceSchedule::sortByUrgency($schedules);
 
@@ -22,7 +26,9 @@ class MaintenanceScheduleController extends Controller
 
     public function create()
     {
-        $motorcycles = auth()->user()->motorcycles()->get();
+        $motorcycles = auth()->user()->isAdmin()
+            ? Motorcycle::with('user')->get()
+            : auth()->user()->motorcycles()->get();
 
         return view('schedules.create', compact('motorcycles'));
     }
@@ -41,7 +47,9 @@ class MaintenanceScheduleController extends Controller
     {
         $this->authorizeSchedule($schedule);
 
-        $motorcycles = auth()->user()->motorcycles()->get();
+        $motorcycles = auth()->user()->isAdmin()
+            ? Motorcycle::with('user')->get()
+            : auth()->user()->motorcycles()->get();
 
         return view('schedules.edit', compact('schedule', 'motorcycles'));
     }
@@ -67,16 +75,35 @@ class MaintenanceScheduleController extends Controller
     }
 
     // Tombol "Sudah diservis": reset hitungan dari kilometer dan tanggal hari ini
-    public function markServiced(MaintenanceSchedule $schedule)
+    public function markServiced(Request $request, MaintenanceSchedule $schedule)
     {
         $this->authorizeSchedule($schedule);
 
-        $schedule->update([
-            'last_service_km' => $schedule->motorcycle->current_km,
-            'last_service_date' => now()->toDateString(),
+        $motorcycle = $schedule->motorcycle;
+        $validated = $request->validate([
+            'km' => ['required', 'integer', 'min:0', 'max:4294967295'],
+        ]);
+        $servicedAt = now()->toDateString();
+        $serviceKm = (int) $validated['km'];
+
+        $motorcycle->update([
+            'current_km' => $serviceKm,
         ]);
 
-        return back()->with('success', 'Jadwal "' . $schedule->item_name . '" diperbarui. Hitungan dimulai dari hari ini.');
+        $motorcycle->maintenanceSchedules()->update([
+            'last_service_km' => $serviceKm,
+            'last_service_date' => $servicedAt,
+        ]);
+
+        $motorcycle->serviceHistories()->create([
+            'service_date' => $servicedAt,
+            'km' => $serviceKm,
+            'service_type' => $schedule->item_name,
+            'replaced_parts' => null,
+            'cost' => 0,
+        ]);
+
+        return back()->with('success', 'Semua jadwal motor diperbarui dan riwayat servis ditambahkan.');
     }
 
     // ---------- Fungsi bantu ----------
@@ -84,6 +111,10 @@ class MaintenanceScheduleController extends Controller
     // Pastikan jadwal ini milik motor user yang login
     private function authorizeSchedule(MaintenanceSchedule $schedule): void
     {
+        if (auth()->user()->isAdmin()) {
+            return;
+        }
+
         abort_if(
             (int) $schedule->motorcycle->user_id !== (int) auth()->id(),
             403,
@@ -93,11 +124,14 @@ class MaintenanceScheduleController extends Controller
 
     private function validateData(Request $request): array
     {
+        $motorcycleRule = auth()->user()->isAdmin()
+            ? Rule::exists('motorcycles', 'id')
+            : Rule::exists('motorcycles', 'id')->where('user_id', auth()->id());
+
         return $request->validate([
             'motorcycle_id' => [
                 'required',
-                // motor harus ada dan milik user yang login
-                Rule::exists('motorcycles', 'id')->where('user_id', auth()->id()),
+                $motorcycleRule,
             ],
             'item_name' => ['required', 'string', 'max:100'],
             'interval_km' => ['nullable', 'integer', 'min:1', 'required_without:interval_months'],

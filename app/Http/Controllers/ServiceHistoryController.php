@@ -10,11 +10,16 @@ class ServiceHistoryController extends Controller
 {
     public function index(Request $request)
     {
-        $serviceHistories = ServiceHistory::query()
-            ->whereHas('motorcycle', function ($query) use ($request) {
+        $query = ServiceHistory::query();
+
+        if (! $request->user()->isAdmin()) {
+            $query->whereHas('motorcycle', function ($query) use ($request) {
                 $query->where('user_id', $request->user()->id);
-            })
-            ->with('motorcycle')
+            });
+        }
+
+        $serviceHistories = $query
+            ->with('motorcycle.user')
             ->latest('service_date')
             ->latest('id')
             ->paginate(15);
@@ -68,6 +73,10 @@ class ServiceHistoryController extends Controller
 
     private function findMotorcycle(Request $request, string $motorcycle): Motorcycle
     {
+        if ($request->user()->isAdmin()) {
+            return Motorcycle::findOrFail($motorcycle);
+        }
+
         return $request->user()->motorcycles()->findOrFail($motorcycle);
     }
 

@@ -5,8 +5,10 @@
 @section('content')
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h3 class="fw-bold mb-1">Motor Saya</h3>
-            <p class="text-muted mb-0">Kelola data motor milikmu.</p>
+            <h3 class="fw-bold mb-1">{{ auth()->user()->isAdmin() ? 'Semua Motor Pengguna' : 'Motor Saya' }}</h3>
+            <p class="text-muted mb-0">
+                {{ auth()->user()->isAdmin() ? 'Kelola semua motor pengguna beserta riwayatnya.' : 'Kelola data motor milikmu.' }}
+            </p>
         </div>
         <a href="{{ route('motorcycles.create') }}" class="btn btn-primary">
             <i class="bi bi-plus-lg"></i> Tambah Motor
@@ -27,6 +29,9 @@
                             <div>
                                 <h5 class="fw-bold mb-1">{{ $motorcycle->brand }} {{ $motorcycle->model }}</h5>
                                 <div class="text-muted">{{ $motorcycle->year }}</div>
+                                @if (auth()->user()->isAdmin())
+                                    <div class="small text-primary">{{ $motorcycle->user->name ?? '-' }}</div>
+                                @endif
                             </div>
                             <span class="badge text-bg-light">{{ number_format($motorcycle->current_km) }} km</span>
                         </div>

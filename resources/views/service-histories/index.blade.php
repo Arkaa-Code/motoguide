@@ -36,7 +36,12 @@
                     @foreach ($serviceHistories as $serviceHistory)
                         <tr>
                             <td>{{ $serviceHistory->service_date->format('d/m/Y') }}</td>
-                            <td>{{ $serviceHistory->motorcycle->brand }} {{ $serviceHistory->motorcycle->model }}</td>
+                            <td>
+                                {{ $serviceHistory->motorcycle->brand }} {{ $serviceHistory->motorcycle->model }}
+                                @if (auth()->user()->isAdmin())
+                                    <div class="small text-muted">{{ $serviceHistory->motorcycle->user->name ?? '-' }}</div>
+                                @endif
+                            </td>
                             <td>{{ $serviceHistory->service_type }}</td>
                             <td>{{ number_format($serviceHistory->km) }}</td>
                             <td>{{ $serviceHistory->replaced_parts ?: '-' }}</td>

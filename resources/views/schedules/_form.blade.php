@@ -8,6 +8,9 @@
         @foreach ($motorcycles as $m)
             <option value="{{ $m->id }}" @selected(old('motorcycle_id', $s?->motorcycle_id) == $m->id)>
                 {{ $m->brand }} {{ $m->model }} ({{ $m->license_plate ?? 'tanpa plat' }})
+                @if (auth()->user()->isAdmin() && $m->user)
+                    - {{ $m->user->name }}
+                @endif
             </option>
         @endforeach
     </select>
@@ -61,6 +64,7 @@
     <div class="col-md-6 mb-3">
         <label for="last_service_date" class="form-label">Tanggal servis terakhir</label>
         <input type="date" name="last_service_date" id="last_service_date"
+               max="{{ now()->toDateString() }}"
                class="form-control @error('last_service_date') is-invalid @enderror"
                value="{{ old('last_service_date', $s?->last_service_date?->format('Y-m-d')) }}">
         @error('last_service_date')

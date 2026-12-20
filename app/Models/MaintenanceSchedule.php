@@ -47,7 +47,7 @@ class MaintenanceSchedule extends Model
             return null;
         }
 
-        return $this->last_service_date->copy()->addMonths($this->interval_months);
+        return $this->last_service_date->copy()->addMonthsNoOverflow($this->interval_months);
     }
 
     // ---------- Sisa ----------
@@ -73,7 +73,11 @@ class MaintenanceSchedule extends Model
             return null;
         }
 
-        return (int) now()->startOfDay()->diffInDays($due->startOfDay(), false);
+        $today = now()->startOfDay();
+        $dueDate = $due->startOfDay();
+        $difference = (int) $today->diffInDays($dueDate);
+
+        return $dueDate->greaterThanOrEqualTo($today) ? $difference : -$difference;
     }
 
     // ---------- Status ----------

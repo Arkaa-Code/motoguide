@@ -13,7 +13,7 @@
         <li>
             <a class="nav-link {{ request()->routeIs('motorcycles.index', 'motorcycles.create', 'motorcycles.edit') ? 'active' : '' }}"
                href="{{ route('motorcycles.index') }}">
-                <i class="bi bi-bicycle"></i> Motor Saya
+                <i class="bi bi-bicycle"></i> {{ auth()->user()->isAdmin() ? 'Semua Motor' : 'Motor Saya' }}
             </a>
         </li>
         <li>
